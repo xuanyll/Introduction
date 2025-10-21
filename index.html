@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional IT Services - Web & Software Development</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #9b59b6;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --success: #27ae60;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .logo {
+            font-size: 4em;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        h1 {
+            color: var(--secondary);
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            color: #7f8c8d;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 500px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .email {
+            font-size: 1.4em;
+            color: var(--primary);
+            font-weight: 600;
+            margin: 15px 0;
+            display: inline-block;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .service-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .service-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f2f6;
+            color: #566573;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 10px;
+            background: #eafaf1;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+        }
+        
+        .tech-stack {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-size: 2em;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .tech-category {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+        
+        .tech-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tech-category h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tech-category h4 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .tech-items {
+            color: #566573;
+            line-height: 1.8;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 30px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 0 5px;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .services {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <h1>Professional IT Services</h1>
+            <p class="tagline">Specializing in web development, software engineering, and innovative technology solutions for businesses worldwide.</p>
+            
+            <div class="contact-info">
+                <h3><i class="fas fa-envelope"></i> Contact Us</h3>
+                <div class="email">📧 514673397@qq.com</div>
+                <p>For business cooperation and technical inquiries, please contact us via email</p>
+            </div>
+        </header>
+
+        <div class="services">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>Web Development</h3>
+                <ul class="service-features">
+                    <li>Corporate Website Design & Development</li>
+                    <li>Responsive Web Applications</li>
+                    <li>E-commerce Platform Solutions</li>
+                    <li>Website Performance Optimization</li>
+                    <li>SEO Services</li>
+                    <li>Website Maintenance & Support</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3>Backend Development</h3>
+                <ul class="service-features">
+                    <li>API Design & Development</li>
+                    <li>Database Architecture Design</li>
+                    <li>Server Deployment & Configuration</li>
+                    <li>System Performance Optimization</li>
+                    <li>Microservices Architecture</li>
+                    <li>Cloud Services Integration</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Frontend Development</h3>
+                <ul class="service-features">
+                    <li>User Interface Design</li>
+                    <li>Interactive Experience Optimization</li>
+                    <li>Mobile-First Development</li>
+                    <li>Frontend Framework Development</li>
+                    <li>Performance Monitoring & Optimization</li>
+                    <li>Cross-Browser Compatibility</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h2 class="section-title">Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h4><i class="fas fa-code"></i> Frontend Technologies</h4>
+                    <div class="tech-items">
+                        HTML5/CSS3/JavaScript<br>
+                        React/Vue/Angular<br>
+                        TypeScript<br>
+                        Webpack/Vite
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h4><i class="fas fa-database"></i> Backend Technologies</h4>
+                    <div class="tech-items">
+                        Node.js/Python/Java<br>
+                        Spring Boot/Django<br>
+                        MySQL/MongoDB<br>
+                        Redis/Elasticsearch
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h4><i class="fas fa-cloud"></i> Cloud & Deployment</h4>
+                    <div class="tech-items">
+                        AWS/Aliyun<br>
+                        Docker/Kubernetes<br>
+                        CI/CD Pipelines<br>
+                        Server Monitoring
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2024 Professional IT Services - Delivering High-Quality Software Development Solutions</p>
+        <div style="margin-top: 15px;">
+            <span class="badge">Web Development</span>
+            <span class="badge">Software Engineering</span>
+            <span class="badge">IT Consulting</span>
+        </div>
+    </div>
+</body>
+</html>
